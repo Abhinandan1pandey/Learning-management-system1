@@ -1,0 +1,149 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+
+/* ===== PAGE BACKGROUND ===== */
+body {
+    background: linear-gradient(135deg, #0f172a, #0b3c5d, #0ea5e9);
+    min-height: 100vh;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.dashboard-wrapper {
+    padding: 30px;
+}
+
+/* ===== DASHBOARD TITLE ===== */
+.dashboard-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #7dd3fc;
+}
+
+/* ===== GRID ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+/* ===== CARD ===== */
+.dashboard-card {
+    background: linear-gradient(145deg, #020617, #020617);
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    transition: 0.25s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+}
+
+/* ===== CARD TITLE ===== */
+.dashboard-card h2 {
+    font-size: 17px;
+    margin-bottom: 14px;
+    color: #38bdf8;
+}
+
+/* ===== LINKS ===== */
+.dashboard-card a {
+    display: block;
+    padding: 6px 0;
+    color: #7dd3fc;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.dashboard-card a:hover {
+    color: #38bdf8;
+}
+
+/* ===== BUTTON ===== */
+.addlink {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 16px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    color: white !important;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.addlink:hover {
+    background: linear-gradient(90deg, #0ea5e9, #0284c7);
+}
+
+/* ===== RECENT ACTIONS BLOCK ===== */
+.recent-block {
+    margin-top: 40px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(135deg, #020617, #020617);
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+.recent-block h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <h1 class="dashboard-title">📊 Learning Dashboard</h1>
+
+    <div class="dashboard-grid">
+
+        <!-- ACCOUNTS -->
+        <div class="dashboard-card">
+            <h2>👤 Accounts</h2>
+            <a href="{% url 'admin:accounts_user_changelist' %}">Users</a>
+            <a href="{% url 'admin:accounts_user_add' %}" class="addlink">+ Add User</a>
+        </div>
+
+        <!-- AUTH -->
+        <div class="dashboard-card">
+            <h2>🔐 Authentication</h2>
+            <a href="{% url 'admin:auth_group_changelist' %}">Groups</a>
+            <a href="{% url 'admin:auth_group_add' %}" class="addlink">+ Add Group</a>
+        </div>
+
+        <!-- COURSES -->
+        <div class="dashboard-card">
+            <h2>📚 Courses</h2>
+            <a href="{% url 'admin:courses_course_changelist' %}">Courses</a>
+            <a href="{% url 'admin:courses_assignment_changelist' %}">Assignments</a>
+            <a href="{% url 'admin:courses_submission_changelist' %}">Submissions</a>
+        </div>
+
+    </div>
+
+    <!-- RECENT ACTIONS -->
+    <div class="recent-block">
+        <h2>⚡ Recent Actions</h2>
+        {{ block.super }}
+    </div>
+
+</div>
+
+{% endblock %}
